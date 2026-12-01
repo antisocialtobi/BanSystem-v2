@@ -50,6 +50,8 @@ Falls ein Spieler schon mal für alle Level gebannt wurde, wird dieser für das 
 ## VPN-Check API-Key
 Bei dem API-Key musst du nicht zwingend etwas eintragen, jedoch kann man sich bei [https://vpnapi.io/](https://vpnapi.io/) einen Account erstellen und erhält somit einen API-Key. Diesen wird benötigt, wenn auf dem Server mehr als 100 Leute am Tag beitreten.
 
+Alternativ kannst du unter `VPN.provider` den Anbieter `vpndetection` eintragen: [VPNDetection](https://vpndetection.io/) antwortet auch ohne API-Key ([Nutzungsbedingungen](https://vpndetection.io/terms), [Datenschutz](https://vpndetection.io/privacy)), und mit einem kostenlosen API-Key von dort sind mehr Abfragen möglich.
+
 ## Befehle und Rechte
 
 ### Befehlberechtigungen

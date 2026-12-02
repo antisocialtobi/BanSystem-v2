@@ -22,8 +22,12 @@ IPautoban:
 # apikey: if more than 100 players join a day then you have to enter your apikey.
 #         To get the apikey simply go to https://vpnapi.io/ and create an account.
 #         Now the apikey is on the dashboard.
+# provider: vpnapi (https://vpnapi.io/) or vpndetection (https://vpndetection.io/), which also answers
+#           without an apikey (https://vpndetection.io/terms, https://vpndetection.io/privacy).
+#           The apikey is the one from the provider you choose.
 VPN:
   enable: true
+  provider: vpnapi
   autoban:
     enable: false
     ID: 11

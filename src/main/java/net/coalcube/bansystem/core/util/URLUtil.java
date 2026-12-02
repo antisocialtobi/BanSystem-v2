@@ -38,6 +38,12 @@ public class URLUtil {
 
     public boolean isVPN(String ip) throws IOException {
         if (!ip.equals("127.0.0.1") || !ip.equals(config.getString("VPN.serverIP"))) {
+            if ("vpndetection".equalsIgnoreCase(config.getString("VPN.provider"))) {
+                String apikey = config.getString("VPN.apikey");
+                return readJsonFromUrl("https://api.vpndetection.io/" + ip
+                        + (apikey == null || apikey.isEmpty() ? "" : "?apikey=" + apikey)).optBoolean("is_vpn");
+            }
+
             JSONObject jsonObject;
 
             if (config.getString("VPN.apikey").isEmpty()) {

@@ -24,7 +24,8 @@ IPautoban:
 #         Now the apikey is on the dashboard.
 # provider: vpnapi (https://vpnapi.io/) or vpndetection (https://vpndetection.io/), which also answers
 #           without an apikey (https://vpndetection.io/terms, https://vpndetection.io/privacy).
-#           The apikey is the one from the provider you choose.
+#           The apikey is the one from the provider you choose: for vpndetection, a free apikey
+#           answers the VPN check on every join.
 VPN:
   enable: true
   provider: vpnapi

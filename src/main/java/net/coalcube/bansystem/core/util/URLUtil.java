@@ -40,8 +40,13 @@ public class URLUtil {
         if (!ip.equals("127.0.0.1") || !ip.equals(config.getString("VPN.serverIP"))) {
             if ("vpndetection".equalsIgnoreCase(config.getString("VPN.provider"))) {
                 String apikey = config.getString("VPN.apikey");
-                return readJsonFromUrl("https://api.vpndetection.io/" + ip
-                        + (apikey == null || apikey.isEmpty() ? "" : "?apikey=" + apikey)).optBoolean("is_vpn");
+                JSONObject answer = readJsonFromUrl("https://api.vpndetection.io/" + ip
+                        + (apikey == null || apikey.isEmpty() ? "" : "?apikey=" + apikey));
+                if (!answer.has("is_vpn")) {
+                    // No flag means unknown, not clean: LoginListener then asks for an API key.
+                    throw new IOException("VPNDetection hat kein VPN-Ergebnis geliefert");
+                }
+                return answer.getBoolean("is_vpn");
             }
 
             JSONObject jsonObject;
